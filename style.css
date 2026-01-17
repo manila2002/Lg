@@ -1,0 +1,89 @@
+/* body {
+  font-family: Arial;
+  background: #f4f6f8;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+}
+
+.box {
+  background: white;
+  padding: 15px;
+  width: 45%;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #aaa;
+}
+
+input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 8px;
+  width: 100%;
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button {
+  padding: 8px;
+  width: 100%;
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-gray-100 p-6;
+  }
+
+  h2 {
+    @apply text-3xl font-bold mb-6 text-center;
+  }
+
+  h3 {
+    @apply text-xl font-semibold mb-4;
+  }
+}
+
+@layer components {
+  .flex {
+    @apply flex flex-col md:flex-row gap-10 mb-6;
+  }
+
+  input[type="number"] {
+    @apply w-full mb-4 px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500;
+  }
+
+  button {
+    @apply w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition;
+  }
+
+  .box {
+    @apply bg-white p-6 rounded-lg shadow-md w-full md:w-1/2 mb-6;
+  }
+
+  /* Remove number input spinners */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}

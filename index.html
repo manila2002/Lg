@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modigliani-Miller (MM) Theory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+  <div class="bg-white shadow-lg rounded-lg w-full max-w-5xl p-8 flex flex-col">
+    <h2 class="text-2xl font-bold text-center text-indigo-600 mb-6">Modigliani-Miller Calculator</h2>
+
+    <!-- Input Section -->
+    <div class="bg-white shadow-lg px-3 w-full max-w-6xl flex flex-col gap-6 mb-6">
+      <div>
+        <label for="CostEquity" class="block text-sm font-medium mb-4 text-gray-700">Unlevered cost of equity (r₀)</label>
+        <input type="number" id="CostEquity" placeholder="Enter value"
+          class="bg-gray-100 block px-3 py-2 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label for="CostCfDebt" class="block text-sm font-medium mb-4 text-gray-700">Cost of debt (rₔ)</label>
+        <input type="number" id="CostCfDebt" placeholder="Enter value"
+          class="bg-gray-100 block px-3 py-2 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label for="Equity" class="block text-sm font-medium mb-4 text-gray-700">Equity (E)</label>
+        <input type="number" id="Equity" placeholder="Enter value"
+          class="bg-gray-100 block px-3 py-2 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label for="Debt" class="block text-sm font-medium mb-4 text-gray-700">Debt (D)</label>
+        <input type="number" id="Debt" placeholder="Enter value"
+          class="bg-gray-100 block px-3 py-2 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label for="FCFFannual" class="block text-sm font-medium mb-4 text-gray-700">FCFF (annual)</label>
+        <input type="number" id="FCFFannual" placeholder="Enter value"
+          class="bg-gray-100 block px-3 py-2 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label for="CorporateTaxRate" class="block text-sm font-medium mb-4 text-gray-700">Corporate tax rate (%)</label>
+        <input type="number" id="CorporateTaxRate" placeholder="Enter value"
+          class="bg-gray-100 block px-3 py-2 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label for="MMProposition" class="block text-sm font-medium mb-4 text-gray-700">Choose Type of Proposition:</label>
+        <select id="MMProposition" class="w-full bg-gray-100 px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+          <option value="MM Proposition I">MM Proposition I</option>
+          <option value="MM Proposition II">MM Proposition II</option>
+          <option value="MM Proposition II (with tax)">MM Proposition II (with tax)</option>
+          <option value="Static Tradeoff Theory">Static Tradeoff Theory</option>
+        </select>
+      </div>
+
+      <!-- Calculate Button -->
+      <button onclick="calculate()" class="bg-indigo-600 text-white px-4 py-2 rounded-md mt-4 hover:bg-indigo-700">
+        Calculate
+      </button>
+    </div>
+
+    <!-- Output Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <!-- Block 1 -->
+      <div class="bg-white shadow-md rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Capital Structure Metrics</h3>
+        <p class="text-gray-700">Weight of Equity: <span id="we" class="font-bold text-indigo-600"></span></p>
+        <p class="text-gray-700">Weight of Debt: <span id="wd" class="font-bold text-indigo-600"></span></p>
+        <p class="text-gray-700">Debt/Equity: <span id="de" class="font-bold text-indigo-600"></span></p>
+        <p class="text-gray-700">Value of Firm (V): ₹<span id="value" class="font-bold text-indigo-600"></span></p>
+        <p class="text-gray-700">WACC: <span id="wacc" class="font-bold text-indigo-600"></span></p>
+      </div>
+
+      <!-- Block 2 -->
+      <div class="bg-white shadow-md rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Proposition Results</h3>
+        <p class="text-gray-700">Cost of Equity (rₑ): <span id="rₑ" class="font-bold text-indigo-600"></span></p>
+        <p class="text-gray-700">Cost of Debt (rₔ): <span id="rₔ" class="font-bold text-indigo-600"></span></p>
+        <p class="text-gray-700">WACC: <span id="WACC" class="font-bold text-indigo-600"></span></p>
+        <p class="text-gray-700">Value of the Firm (Vₗ): ₹<span id="ValueoftheFirm(Vₗ)" class="font-bold text-indigo-600"></span></p>
+        <p class="text-gray-700">Proposition Conclusion: <span id="PropositionConclusion" class="font-bold text-indigo-600"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
